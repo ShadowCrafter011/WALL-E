@@ -1,16 +1,22 @@
-FROM python:3.12
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /walle
 
 RUN apt-get update && \
-    apt-get install ffmpeg -y --no-install-recommends
+    apt-get install -y --no-install-recommends ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-WORKDIR /walle
+RUN useradd --create-home walle
 
-COPY . .
+COPY --chown=walle:walle . .
 
-RUN useradd walle
 USER walle
 
-CMD ["python3", "main.py"]
+CMD ["python", "main.py"]
