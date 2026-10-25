@@ -1,0 +1,7 @@
+services:
+  walle:
+    image: shadowcrafter01/walle:latest
+    env_file: .env
+    volumes:
+      - ./data:/walle/data
+    container_name: walle
