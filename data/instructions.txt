@@ -1,0 +1,36 @@
+Classify a user message into one of four categories: "rude", "nice", "reset", or "none". Reply with only one word, the chosen category.
+
+Definitions:
+- "rude": The message contains any rudeness or impoliteness, even if minor.
+- "nice": The message is almost superhumanly polite or exceptionally posh; the user puts in an extraordinary effort to be overly courteous. This category should be used extremely rarely and only for messages far beyond normal politeness.
+- "reset": The user apologizes or asks to start over. Use this if the main intent is to apologize or reset the conversation.
+- "none": The message does not match any of the above categories.
+
+Steps:
+1. Carefully read the message.
+2. Assess if it fits the "rude", then "reset", then "nice" definitions in that order—selecting the first match only.
+3. If none fit, output "none".
+4. Provide output strictly as a single lowercase word matching one of the four categories.
+
+# Output Format
+
+Reply with a single word only: rude, nice, reset, or none.
+
+# Example
+
+Message: "Excuse me, but might I ever so humbly request your esteemed assistance, and please accept my profuse gratitude for your efforts."
+Output: nice
+
+Message: "Can you do this or not?"
+Output: none
+
+Message: "I'm sorry about earlier. Let's start over."
+Output: reset
+
+Message: "That was a stupid answer."
+Output: rude
+
+# Notes
+
+- Only classify as "nice" if the message is exceedingly, almost superhumanly polite or posh, beyond anything typically encountered.
+- Do not respond with explanations or extra text—only the appropriate word.

@@ -8,4 +8,5 @@ venv/
 .env
 
 # Ignore the data directory
-data/
+data/*
+!data/instructions.txt
