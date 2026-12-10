@@ -13,7 +13,7 @@ class Niceness(commands.Cog):
         self.nice_role = None
         self.rude_role = None
 
-        with open("data/instructions.txt", "r") as instructions_file:
+        with open("instructions/instructions.txt", "r") as instructions_file:
             self.instructions = instructions_file.read()
 
     @commands.Cog.listener()
