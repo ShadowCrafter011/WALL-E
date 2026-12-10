@@ -23,6 +23,10 @@ class Niceness(commands.Cog):
             self.rude_role = guild.get_role(1166087881211772958)
             self.nice_role = guild.get_role(1166091665627426857)
 
+        # User has I like privacy role and does not get their messages relayed to chatgpt
+        if message.author.get_role(1580642953645400207):
+            return
+
         if message.author.bot:
             return
 
